@@ -1,0 +1,36 @@
+name: CI and security gates
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  dependency-and-config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install pip-audit
+      - run: pip-audit --no-deps --disable-pip -r requirements.lock
+      - run: python scripts/check-secrets.py
+      - run: python -m compileall -q studio tests
+      - run: python scripts/init-env.py && docker compose config --quiet
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t fictional-studio:ci .
+      - uses: aquasecurity/trivy-action@0.30.0
+        with:
+          image-ref: fictional-studio:ci
+          format: table
+          exit-code: '1'
+          severity: CRITICAL,HIGH
+          ignore-unfixed: false

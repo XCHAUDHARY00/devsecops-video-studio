@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#416685"/></marker></defs>
+<rect width="100%" height="100%" fill="#f4f8fc"/>
+<text x="42" y="52" font-size="31" font-weight="700" fill="#16324a" font-family="Arial">Security assessment | measured controls</text>
+<text x="42" y="84" font-size="17" fill="#536d82" font-family="Arial">Local fictional test findings, negative controls and measured retest evidence</text>
+<rect x="40" y="145" width="400" height="145" rx="14" fill="white" stroke="#b34a42" stroke-width="2"/>
+<rect x="40" y="145" width="400" height="38" rx="12" fill="#b34a42"/>
+<rect x="40" y="170" width="400" height="13" fill="#b34a42"/>
+<text x="55" y="170" font-family="Arial" font-size="17" font-weight="bold" fill="white">HIGH • Cross-account data</text>
+<text x="55" y="206" font-family="Arial" font-size="14" fill="#1f3445">Owner negative control: bob wallet visible = 1</text>
+<text x="55" y="228" font-family="Arial" font-size="14" fill="#1f3445">Restricted API role: visible = 0</text>
+<text x="55" y="250" font-family="Arial" font-size="14" fill="#1f3445">HTTP cross-account job read = 404</text>
+<text x="55" y="272" font-family="Arial" font-size="14" fill="#1f3445">Owner: backend engineer</text>
+<rect x="500" y="145" width="400" height="145" rx="14" fill="white" stroke="#b34a42" stroke-width="2"/>
+<rect x="500" y="145" width="400" height="38" rx="12" fill="#b34a42"/>
+<rect x="500" y="170" width="400" height="13" fill="#b34a42"/>
+<text x="515" y="170" font-family="Arial" font-size="17" font-weight="bold" fill="white">HIGH • Credit integrity</text>
+<text x="515" y="206" font-family="Arial" font-size="14" fill="#1f3445">Duplicate same key returned same job</text>
+<text x="515" y="228" font-family="Arial" font-size="14" fill="#1f3445">1 success + 1 failure: credits 10 → 9</text>
+<text x="515" y="250" font-family="Arial" font-size="14" fill="#1f3445">Reservations returned to baseline</text>
+<text x="515" y="272" font-family="Arial" font-size="14" fill="#1f3445">Owner: backend engineer</text>
+<rect x="960" y="145" width="400" height="145" rx="14" fill="white" stroke="#a06e28" stroke-width="2"/>
+<rect x="960" y="145" width="400" height="38" rx="12" fill="#a06e28"/>
+<rect x="960" y="170" width="400" height="13" fill="#a06e28"/>
+<text x="975" y="170" font-family="Arial" font-size="17" font-weight="bold" fill="white">MEDIUM • Bulk extraction</text>
+<text x="975" y="206" font-family="Arial" font-size="14" fill="#1f3445">Without catalog quota: 24/24 allowed</text>
+<text x="975" y="228" font-family="Arial" font-size="14" fill="#1f3445">With quota: 12/24 allowed, 12 denied</text>
+<text x="975" y="250" font-family="Arial" font-size="14" fill="#1f3445">Security alert fired</text>
+<text x="975" y="272" font-family="Arial" font-size="14" fill="#1f3445">Owner: platform engineer</text>
+<rect x="40" y="390" width="400" height="145" rx="14" fill="white" stroke="#b34a42" stroke-width="2"/>
+<rect x="40" y="390" width="400" height="38" rx="12" fill="#b34a42"/>
+<rect x="40" y="415" width="400" height="13" fill="#b34a42"/>
+<text x="55" y="415" font-family="Arial" font-size="17" font-weight="bold" fill="white">HIGH • Privileged routes</text>
+<text x="55" y="451" font-family="Arial" font-size="14" fill="#1f3445">Anonymous wallet: 401</text>
+<text x="55" y="473" font-family="Arial" font-size="14" fill="#1f3445">Ordinary user/admin summary: 403</text>
+<text x="55" y="495" font-family="Arial" font-size="14" fill="#1f3445">Operator: 200; metrics edge: 404</text>
+<text x="55" y="517" font-family="Arial" font-size="14" fill="#1f3445">Owner: application engineer</text>
+<rect x="500" y="390" width="400" height="145" rx="14" fill="white" stroke="#b34a42" stroke-width="2"/>
+<rect x="500" y="390" width="400" height="38" rx="12" fill="#b34a42"/>
+<rect x="500" y="415" width="400" height="13" fill="#b34a42"/>
+<text x="515" y="415" font-family="Arial" font-size="17" font-weight="bold" fill="white">HIGH • Broken deployment</text>
+<text x="515" y="451" font-family="Arial" font-size="14" fill="#1f3445">Same-origin canary with timed alert</text>
+<text x="515" y="473" font-family="Arial" font-size="14" fill="#1f3445">Drill evidence in incident report</text>
+<text x="515" y="495" font-family="Arial" font-size="14" fill="#1f3445">Restore and validate known-good config</text>
+<text x="515" y="517" font-family="Arial" font-size="14" fill="#1f3445">Owner: release engineer</text>
+<rect x="960" y="390" width="400" height="145" rx="14" fill="white" stroke="#147d77" stroke-width="2"/>
+<rect x="960" y="390" width="400" height="38" rx="12" fill="#147d77"/>
+<rect x="960" y="415" width="400" height="13" fill="#147d77"/>
+<text x="975" y="415" font-family="Arial" font-size="17" font-weight="bold" fill="white">REVIEW • Supply chain</text>
+<text x="975" y="451" font-family="Arial" font-size="14" fill="#1f3445">Private .env and placeholder example</text>
+<text x="975" y="473" font-family="Arial" font-size="14" fill="#1f3445">Dependency / secret / image gates</text>
+<text x="975" y="495" font-family="Arial" font-size="14" fill="#1f3445">Actual scan results reported separately</text>
+<text x="975" y="517" font-family="Arial" font-size="14" fill="#1f3445">Owner: CI release maintainer</text>
+<text x="42" y="735" font-family="Arial" font-size="14" fill="#536d82">Fictional local system • no paid model, real customer data or production network</text></svg>

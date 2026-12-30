@@ -1,0 +1,314 @@
+{
+  "title": "Fictional Video Studio \u2013 Operations",
+  "uid": "studio-ops",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": false,
+  "refresh": "10s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Request rate (req/s)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "studio-prom"
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(studio_requests_total[1m]))",
+          "refId": "A",
+          "legendFormat": "{{state}}"
+        }
+      ],
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "HTTP 5xx (req/s)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "studio-prom"
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(studio_requests_total{status=~\"5..\"}[1m])) or vector(0)",
+          "refId": "A",
+          "legendFormat": "{{state}}"
+        }
+      ],
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Generate p95 (seconds)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "studio-prom"
+      },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95,sum by(le)(rate(studio_request_seconds_bucket{route=\"/api/generate\"}[1m])))",
+          "refId": "A",
+          "legendFormat": "{{state}}"
+        }
+      ],
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 0,
+        "y": 7
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Queued and running jobs",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "studio-prom"
+      },
+      "targets": [
+        {
+          "expr": "studio_jobs{state=~\"queued|running\"}",
+          "refId": "A",
+          "legendFormat": "{{state}}"
+        }
+      ],
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 12,
+        "y": 7
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Failed jobs",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "studio-prom"
+      },
+      "targets": [
+        {
+          "expr": "studio_jobs{state=\"failed\"}",
+          "refId": "A",
+          "legendFormat": "{{state}}"
+        }
+      ],
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 0,
+        "y": 14
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Worker health",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "studio-prom"
+      },
+      "targets": [
+        {
+          "expr": "studio_worker_healthy",
+          "refId": "A",
+          "legendFormat": "{{state}}"
+        }
+      ],
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 12,
+        "y": 14
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 7,
+      "type": "stat",
+      "title": "Broker ready messages",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "studio-prom"
+      },
+      "targets": [
+        {
+          "expr": "studio_broker_queue_length",
+          "refId": "A",
+          "legendFormat": "{{state}}"
+        }
+      ],
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 0,
+        "y": 21
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 8,
+      "type": "stat",
+      "title": "Authorization denials",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "studio-prom"
+      },
+      "targets": [
+        {
+          "expr": "studio_authorization_failures_total",
+          "refId": "A",
+          "legendFormat": "{{state}}"
+        }
+      ],
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 12,
+        "y": 21
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 9,
+      "type": "stat",
+      "title": "Bulk rate denials",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "studio-prom"
+      },
+      "targets": [
+        {
+          "expr": "studio_throttled_total",
+          "refId": "A",
+          "legendFormat": "{{state}}"
+        }
+      ],
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 0,
+        "y": 28
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 10,
+      "type": "stat",
+      "title": "Dispatcher health",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "studio-prom"
+      },
+      "targets": [
+        {
+          "expr": "studio_dispatcher_healthy",
+          "refId": "A",
+          "legendFormat": "{{state}}"
+        }
+      ],
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 12,
+        "y": 28
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "Job failure rate (% of completed jobs)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "studio-prom"
+      },
+      "targets": [
+        {
+          "expr": "100 * studio_jobs{state=\"failed\"} / scalar(clamp_min(sum(studio_jobs{state=~\"succeeded|failed\"}),1))",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 0,
+        "y": 35
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100
+        },
+        "overrides": []
+      },
+      "options": {}
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "html_secret_matches": 0,
+  "same_origin_only": true,
+  "observed_requests": [
+    {
+      "method": "GET",
+      "origin": "http://127.0.0.1:8088",
+      "path": "/"
+    },
+    {
+      "method": "POST",
+      "origin": "http://127.0.0.1:8088",
+      "path": "/api/login"
+    },
+    {
+      "method": "GET",
+      "origin": "http://127.0.0.1:8088",
+      "path": "/api/wallet"
+    },
+    {
+      "method": "POST",
+      "origin": "http://127.0.0.1:8088",
+      "path": "/api/generate"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#416685"/></marker></defs>
+<rect width="100%" height="100%" fill="#f4f8fc"/>
+<text x="42" y="52" font-size="31" font-weight="700" fill="#16324a" font-family="Arial">Fictional video studio | system architecture</text>
+<text x="42" y="84" font-size="17" fill="#536d82" font-family="Arial">Credential-safe asynchronous generation, observable and recoverable</text>
+<path d="M280,208 L340,208" stroke="#416685" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+<text x="310" y="199" font-family="Arial" font-size="12" text-anchor="middle" fill="#31516e">request</text>
+<path d="M580,208 L640,208" stroke="#416685" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+<text x="610" y="199" font-family="Arial" font-size="12" text-anchor="middle" fill="#31516e">proxy</text>
+<path d="M920,208 L980,208" stroke="#416685" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+<text x="950" y="199" font-family="Arial" font-size="12" text-anchor="middle" fill="#31516e">transaction</text>
+<path d="M1160,271 L1160,355" stroke="#416685" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+<text x="1160" y="304" font-family="Arial" font-size="12" text-anchor="middle" fill="#31516e">outbox</text>
+<path d="M980,418 L920,418" stroke="#416685" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+<text x="950" y="409" font-family="Arial" font-size="12" text-anchor="middle" fill="#31516e">publish</text>
+<path d="M640,418 L580,418" stroke="#416685" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+<text x="610" y="409" font-family="Arial" font-size="12" text-anchor="middle" fill="#31516e">consume</text>
+<path d="M280,618 L340,271" stroke="#416685" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+<text x="310" y="435" font-family="Arial" font-size="12" text-anchor="middle" fill="#31516e">probe</text>
+<path d="M780,271 L780,355" stroke="#416685" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+<text x="780" y="304" font-family="Arial" font-size="12" text-anchor="middle" fill="#31516e">rate quota</text>
+<path d="M980,618 L920,618" stroke="#416685" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+<text x="950" y="609" font-family="Arial" font-size="12" text-anchor="middle" fill="#31516e">query</text>
+<rect x="40" y="145" width="240" height="126" rx="14" fill="white" stroke="#235778" stroke-width="2"/>
+<rect x="40" y="145" width="240" height="38" rx="12" fill="#235778"/>
+<rect x="40" y="170" width="240" height="13" fill="#235778"/>
+<text x="55" y="170" font-family="Arial" font-size="17" font-weight="bold" fill="white">Client</text>
+<text x="55" y="206" font-family="Arial" font-size="14" fill="#1f3445">Fictional product request</text>
+<text x="55" y="228" font-family="Arial" font-size="14" fill="#1f3445">Session token + polling</text>
+<rect x="340" y="145" width="240" height="126" rx="14" fill="white" stroke="#147d77" stroke-width="2"/>
+<rect x="340" y="145" width="240" height="38" rx="12" fill="#147d77"/>
+<rect x="340" y="170" width="240" height="13" fill="#147d77"/>
+<text x="355" y="170" font-family="Arial" font-size="17" font-weight="bold" fill="white">Nginx edge</text>
+<text x="355" y="206" font-family="Arial" font-size="14" fill="#1f3445">Loopback :8088</text>
+<text x="355" y="228" font-family="Arial" font-size="14" fill="#1f3445">Rate, body, route controls</text>
+<rect x="640" y="145" width="280" height="126" rx="14" fill="white" stroke="#235778" stroke-width="2"/>
+<rect x="640" y="145" width="280" height="38" rx="12" fill="#235778"/>
+<rect x="640" y="170" width="280" height="13" fill="#235778"/>
+<text x="655" y="170" font-family="Arial" font-size="17" font-weight="bold" fill="white">FastAPI</text>
+<text x="655" y="206" font-family="Arial" font-size="14" fill="#1f3445">Validate + authenticate</text>
+<text x="655" y="228" font-family="Arial" font-size="14" fill="#1f3445">HTTP 202 / status / wallet</text>
+<rect x="980" y="145" width="360" height="126" rx="14" fill="white" stroke="#65529d" stroke-width="2"/>
+<rect x="980" y="145" width="360" height="38" rx="12" fill="#65529d"/>
+<rect x="980" y="170" width="360" height="13" fill="#65529d"/>
+<text x="995" y="170" font-family="Arial" font-size="17" font-weight="bold" fill="white">PostgreSQL</text>
+<text x="995" y="206" font-family="Arial" font-size="14" fill="#1f3445">Atomic reservation + job + outbox</text>
+<text x="995" y="228" font-family="Arial" font-size="14" fill="#1f3445">RLS and unique success ledger</text>
+<rect x="980" y="355" width="360" height="126" rx="14" fill="white" stroke="#65529d" stroke-width="2"/>
+<rect x="980" y="355" width="360" height="38" rx="12" fill="#65529d"/>
+<rect x="980" y="380" width="360" height="13" fill="#65529d"/>
+<text x="995" y="380" font-family="Arial" font-size="17" font-weight="bold" fill="white">Outbox dispatcher</text>
+<text x="995" y="416" font-family="Arial" font-size="14" fill="#1f3445">Durable handoff to broker</text>
+<text x="995" y="438" font-family="Arial" font-size="14" fill="#1f3445">Lease-based reconciliation</text>
+<rect x="640" y="355" width="280" height="126" rx="14" fill="white" stroke="#147d77" stroke-width="2"/>
+<rect x="640" y="355" width="280" height="38" rx="12" fill="#147d77"/>
+<rect x="640" y="380" width="280" height="13" fill="#147d77"/>
+<text x="655" y="380" font-family="Arial" font-size="17" font-weight="bold" fill="white">Redis / Celery</text>
+<text x="655" y="416" font-family="Arial" font-size="14" fill="#1f3445">Private job queue</text>
+<text x="655" y="438" font-family="Arial" font-size="14" fill="#1f3445">Idempotent worker claims</text>
+<rect x="340" y="355" width="240" height="126" rx="14" fill="white" stroke="#235778" stroke-width="2"/>
+<rect x="340" y="355" width="240" height="38" rx="12" fill="#235778"/>
+<rect x="340" y="380" width="240" height="13" fill="#235778"/>
+<text x="355" y="380" font-family="Arial" font-size="17" font-weight="bold" fill="white">Worker</text>
+<text x="355" y="416" font-family="Arial" font-size="14" fill="#1f3445">30s generation simulation</text>
+<text x="355" y="438" font-family="Arial" font-size="14" fill="#1f3445">Success debit / failure release</text>
+<rect x="40" y="555" width="240" height="126" rx="14" fill="white" stroke="#a06e28" stroke-width="2"/>
+<rect x="40" y="555" width="240" height="38" rx="12" fill="#a06e28"/>
+<rect x="40" y="580" width="240" height="13" fill="#a06e28"/>
+<text x="55" y="580" font-family="Arial" font-size="17" font-weight="bold" fill="white">Frontend canary</text>
+<text x="55" y="616" font-family="Arial" font-size="14" fill="#1f3445">Validate same-origin API</text>
+<text x="55" y="638" font-family="Arial" font-size="14" fill="#1f3445">No-credit reachability probe</text>
+<rect x="640" y="555" width="280" height="126" rx="14" fill="white" stroke="#a06e28" stroke-width="2"/>
+<rect x="640" y="555" width="280" height="38" rx="12" fill="#a06e28"/>
+<rect x="640" y="580" width="280" height="13" fill="#a06e28"/>
+<text x="655" y="580" font-family="Arial" font-size="17" font-weight="bold" fill="white">Prometheus</text>
+<text x="655" y="616" font-family="Arial" font-size="14" fill="#1f3445">Rates, latency, queue, health</text>
+<text x="655" y="638" font-family="Arial" font-size="14" fill="#1f3445">Six actionable local alerts</text>
+<rect x="980" y="555" width="360" height="126" rx="14" fill="white" stroke="#a06e28" stroke-width="2"/>
+<rect x="980" y="555" width="360" height="38" rx="12" fill="#a06e28"/>
+<rect x="980" y="580" width="360" height="13" fill="#a06e28"/>
+<text x="995" y="580" font-family="Arial" font-size="17" font-weight="bold" fill="white">Grafana</text>
+<text x="995" y="616" font-family="Arial" font-size="14" fill="#1f3445">Live operations dashboard</text>
+<text x="995" y="638" font-family="Arial" font-size="14" fill="#1f3445">Loopback operator UI</text>
+<text x="42" y="735" font-family="Arial" font-size="14" fill="#536d82">Fictional local system • no paid model, real customer data or production network</text><path d="M460,355 L460,310 L1160,310 L1160,271" stroke="#416685" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+<text x="925" y="301" font-family="Arial" font-size="14" text-anchor="middle" fill="#31516e">atomic finalization</text>
+<path d="M640,617 L610,617 L610,235 L640,235" stroke="#416685" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+<text x="600" y="540" font-family="Arial" font-size="12" text-anchor="end" fill="#31516e">scrape API</text>
+<path d="M640,650 L280,650" stroke="#416685" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+<text x="480" y="640" font-family="Arial" font-size="12" text-anchor="middle" fill="#31516e">scrape canary</text></svg>

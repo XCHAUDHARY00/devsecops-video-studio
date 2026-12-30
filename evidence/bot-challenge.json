@@ -1,0 +1,9 @@
+{
+  "local_only": true,
+  "bulk_requests": 24,
+  "bulk_429": 12,
+  "no_proof_after_window": 429,
+  "valid_proof": 200,
+  "replayed_proof": 429,
+  "difficulty": 3
+}

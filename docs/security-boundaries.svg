@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#416685"/></marker></defs>
+<rect width="100%" height="100%" fill="#f4f8fc"/>
+<text x="42" y="52" font-size="31" font-weight="700" fill="#16324a" font-family="Arial">Security architecture | trust boundaries</text>
+<text x="42" y="84" font-size="17" fill="#536d82" font-family="Arial">Browser-visible information is separated from private execution and operator evidence</text>
+<path d="M310,215 L390,215" stroke="#416685" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+<path d="M660,215 L740,215" stroke="#416685" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+<path d="M1040,215 L1090,215" stroke="#416685" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+<text x="1065" y="206" font-family="Arial" font-size="12" text-anchor="middle" fill="#31516e">queue</text>
+<path d="M890,285 L890,405" stroke="#416685" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+<text x="890" y="336" font-family="Arial" font-size="12" text-anchor="middle" fill="#31516e">scoped DB</text>
+<path d="M1225,285 L1225,405" stroke="#416685" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+<text x="1225" y="336" font-family="Arial" font-size="12" text-anchor="middle" fill="#31516e">execute</text>
+<path d="M1090,480 L1040,480" stroke="#416685" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+<text x="1065" y="471" font-family="Arial" font-size="12" text-anchor="middle" fill="#31516e">commit</text>
+<path d="M650,480 L740,285" stroke="#416685" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+<text x="695" y="373" font-family="Arial" font-size="12" text-anchor="middle" fill="#31516e">scrape API</text>
+<rect x="40" y="145" width="270" height="140" rx="14" fill="white" stroke="#235778" stroke-width="2"/>
+<rect x="40" y="145" width="270" height="38" rx="12" fill="#235778"/>
+<rect x="40" y="170" width="270" height="13" fill="#235778"/>
+<text x="55" y="170" font-family="Arial" font-size="17" font-weight="bold" fill="white">Untrusted client</text>
+<text x="55" y="206" font-family="Arial" font-size="14" fill="#1f3445">Public HTML and API paths</text>
+<text x="55" y="228" font-family="Arial" font-size="14" fill="#1f3445">Signed session only</text>
+<text x="55" y="250" font-family="Arial" font-size="14" fill="#1f3445">No embedded model/key</text>
+<rect x="390" y="145" width="270" height="140" rx="14" fill="white" stroke="#147d77" stroke-width="2"/>
+<rect x="390" y="145" width="270" height="38" rx="12" fill="#147d77"/>
+<rect x="390" y="170" width="270" height="13" fill="#147d77"/>
+<text x="405" y="170" font-family="Arial" font-size="17" font-weight="bold" fill="white">Edge boundary</text>
+<text x="405" y="206" font-family="Arial" font-size="14" fill="#1f3445">Loopback exposure only</text>
+<text x="405" y="228" font-family="Arial" font-size="14" fill="#1f3445">Nginx rate/body limits</text>
+<text x="405" y="250" font-family="Arial" font-size="14" fill="#1f3445">Blocks metrics/debug routes</text>
+<rect x="740" y="145" width="300" height="140" rx="14" fill="white" stroke="#235778" stroke-width="2"/>
+<rect x="740" y="145" width="300" height="38" rx="12" fill="#235778"/>
+<rect x="740" y="170" width="300" height="13" fill="#235778"/>
+<text x="755" y="170" font-family="Arial" font-size="17" font-weight="bold" fill="white">Application boundary</text>
+<text x="755" y="206" font-family="Arial" font-size="14" fill="#1f3445">Auth + RBAC + scoped IDs</text>
+<text x="755" y="228" font-family="Arial" font-size="14" fill="#1f3445">Per-account request quota</text>
+<text x="755" y="250" font-family="Arial" font-size="14" fill="#1f3445">Validated input / 404 isolation</text>
+<rect x="1090" y="145" width="270" height="140" rx="14" fill="white" stroke="#65529d" stroke-width="2"/>
+<rect x="1090" y="145" width="270" height="38" rx="12" fill="#65529d"/>
+<rect x="1090" y="170" width="270" height="13" fill="#65529d"/>
+<text x="1105" y="170" font-family="Arial" font-size="17" font-weight="bold" fill="white">Private broker</text>
+<text x="1105" y="206" font-family="Arial" font-size="14" fill="#1f3445">No host port</text>
+<text x="1105" y="228" font-family="Arial" font-size="14" fill="#1f3445">Redis + Celery</text>
+<text x="1105" y="250" font-family="Arial" font-size="14" fill="#1f3445">Worker claims with lease</text>
+<rect x="740" y="405" width="300" height="155" rx="14" fill="white" stroke="#65529d" stroke-width="2"/>
+<rect x="740" y="405" width="300" height="38" rx="12" fill="#65529d"/>
+<rect x="740" y="430" width="300" height="13" fill="#65529d"/>
+<text x="755" y="430" font-family="Arial" font-size="17" font-weight="bold" fill="white">Data boundary</text>
+<text x="755" y="466" font-family="Arial" font-size="14" fill="#1f3445">API: own rows by FORCE RLS</text>
+<text x="755" y="488" font-family="Arial" font-size="14" fill="#1f3445">Worker: restricted job grants</text>
+<text x="755" y="510" font-family="Arial" font-size="14" fill="#1f3445">No account credential reads</text>
+<text x="755" y="532" font-family="Arial" font-size="14" fill="#1f3445">Ledger uniqueness</text>
+<rect x="1090" y="405" width="270" height="155" rx="14" fill="white" stroke="#65529d" stroke-width="2"/>
+<rect x="1090" y="405" width="270" height="38" rx="12" fill="#65529d"/>
+<rect x="1090" y="430" width="270" height="13" fill="#65529d"/>
+<text x="1105" y="430" font-family="Arial" font-size="17" font-weight="bold" fill="white">Worker boundary</text>
+<text x="1105" y="466" font-family="Arial" font-size="14" fill="#1f3445">Internal principal</text>
+<text x="1105" y="488" font-family="Arial" font-size="14" fill="#1f3445">Only job and credit access</text>
+<text x="1105" y="510" font-family="Arial" font-size="14" fill="#1f3445">Fences stale completions</text>
+<rect x="40" y="405" width="610" height="155" rx="14" fill="white" stroke="#a06e28" stroke-width="2"/>
+<rect x="40" y="405" width="610" height="38" rx="12" fill="#a06e28"/>
+<rect x="40" y="430" width="610" height="13" fill="#a06e28"/>
+<text x="55" y="430" font-family="Arial" font-size="17" font-weight="bold" fill="white">Operator-only observability</text>
+<text x="55" y="466" font-family="Arial" font-size="14" fill="#1f3445">Prometheus + Grafana loopback</text>
+<text x="55" y="488" font-family="Arial" font-size="14" fill="#1f3445">Structured request and job IDs; never log secrets</text>
+<text x="55" y="510" font-family="Arial" font-size="14" fill="#1f3445">Six alert rules and measured synthetic tests</text>
+<text x="42" y="735" font-family="Arial" font-size="14" fill="#536d82">Fictional local system • no paid model, real customer data or production network</text></svg>

@@ -1,0 +1,2 @@
+DELETE method: 405
+Private dotfile route: 404

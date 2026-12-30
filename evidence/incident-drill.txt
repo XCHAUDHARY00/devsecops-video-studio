@@ -1,0 +1,6 @@
+const API_BASE = 'http://localhost:8000/api'; // Same-origin proxy, no internal hosts or secrets.
+Local fictional bad frontend deployed at 2026-12-30T07:36:06Z
+FrontendGenerationPathBroken firing after 45 seconds
+Original frontend restored at 2026-12-30T07:36:53Z
+const API_BASE = '/api'; // Same-origin proxy, no internal hosts or secrets.
+Canary alert cleared after restoration

@@ -1,0 +1,17 @@
+ synthetic_wallets 
+-------------------
+                 4
+(1 row)
+
+ can_update_balance | can_reserve 
+--------------------+-------------
+ f                  | t
+(1 row)
+
+    relname    | relrowsecurity | relforcerowsecurity 
+---------------+----------------+---------------------
+ wallets       | t              | t
+ jobs          | t              | t
+ credit_ledger | t              | t
+(3 rows)
+

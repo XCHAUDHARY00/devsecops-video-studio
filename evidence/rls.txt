@@ -1,0 +1,43 @@
+BEGIN
+                test                | visible 
+------------------------------------+---------
+ negative_control_owner_can_see_bob |       1
+(1 row)
+
+              set_config              
+--------------------------------------
+ 8084e3b6-a673-461e-882f-c96922ac2391
+(1 row)
+
+              set_config              
+--------------------------------------
+ b79d9ff3-2adc-4281-b01e-bd2173b15b56
+(1 row)
+
+SET
+              test              | visible 
+--------------------------------+---------
+ restricted_role_cannot_see_bob |       0
+(1 row)
+
+                test                | visible 
+------------------------------------+---------
+ restricted_role_can_see_own_wallet |       1
+(1 row)
+
+               test               | allowed 
+----------------------------------+---------
+ api_cannot_update_credit_balance | f
+(1 row)
+
+          test          | allowed 
+------------------------+---------
+ api_can_reserve_credit | t
+(1 row)
+
+                 test                  | allowed 
+---------------------------------------+---------
+ api_cannot_read_account_password_hash | f
+(1 row)
+
+ROLLBACK

@@ -1,0 +1,22 @@
+BEGIN
+UPDATE 1
+                  id                  
+--------------------------------------
+ de7b46a3-08b9-4c50-9ff3-001dfabf2022
+ 1fa55805-2256-48e5-9a5a-94ef53f30465
+(2 rows)
+
+INSERT 0 2
+INSERT 0 2
+COMMIT
+          product          |   state   | attempts |  error_code   | ledger_rows 
+---------------------------+-----------+----------+---------------+-------------
+ Fictional abandoned queue | failed    |        0 | QUEUE_EXPIRED |           0
+ Fictional stale run       | succeeded |        2 |               |           1
+(2 rows)
+
+ credits | reserved 
+---------+----------
+       8 |        0
+(1 row)
+

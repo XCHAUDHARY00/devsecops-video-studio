@@ -1,0 +1,110 @@
+name: demo-video-studio
+services:
+  db:
+    build: ./db
+    environment:
+      POSTGRES_DB: studio
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run scripts/init-env.py}
+      API_DB_PASSWORD: ${API_DB_PASSWORD:?required}
+      WORKER_DB_PASSWORD: ${WORKER_DB_PASSWORD:?required}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?required}
+    volumes:
+      - database_v2:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres -d studio"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    networks: [private]
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server","--appendonly","yes"]
+    volumes: [queue:/data]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    networks: [private]
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://studio_api:${API_DB_PASSWORD}@db:5432/studio
+      REDIS_URL: redis://redis:6379/0
+      SESSION_SECRET: ${SESSION_SECRET:?required}
+      GENERATION_SECONDS: ${GENERATION_SECONDS:-30}
+      BASELINE_SYNC: ${BASELINE_SYNC:-false}
+      TEST_MODE: ${TEST_MODE:-false}
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    networks: [private, edge]
+    restart: unless-stopped
+  worker:
+    build: .
+    command: ["celery","-A","studio.worker:celery","worker","--loglevel=INFO","--concurrency=4","--prefetch-multiplier=1"]
+    environment:
+      DATABASE_URL: postgresql://studio_worker:${WORKER_DB_PASSWORD}@db:5432/studio
+      REDIS_URL: redis://redis:6379/0
+      GENERATION_SECONDS: ${GENERATION_SECONDS:-30}
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    networks: [private]
+    restart: unless-stopped
+  dispatcher:
+    build: .
+    command: ["python","-m","studio.dispatcher"]
+    environment:
+      DATABASE_URL: postgresql://studio_worker:${WORKER_DB_PASSWORD}@db:5432/studio
+      REDIS_URL: redis://redis:6379/0
+      GENERATION_SECONDS: ${GENERATION_SECONDS:-30}
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    networks: [private]
+    restart: unless-stopped
+  edge:
+    image: nginx:1.28-alpine
+    volumes: [./infra/nginx.conf:/etc/nginx/nginx.conf:ro]
+    ports: ["127.0.0.1:8088:80"]
+    depends_on: [api]
+    networks: [edge]
+    restart: unless-stopped
+  probe:
+    build: .
+    command: ["python","-m","studio.probe"]
+    environment:
+      EDGE_URL: http://edge
+    depends_on: [edge]
+    networks: [edge, observer]
+    restart: unless-stopped
+  prometheus:
+    image: prom/prometheus:v3.4.0
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports: ["127.0.0.1:9097:9090"]
+    depends_on: [api, probe]
+    networks: [private, observer]
+  grafana:
+    image: grafana/grafana:12.0.1
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?required}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    ports: ["127.0.0.1:3010:3000"]
+    networks: [observer]
+volumes:
+  database_v2:
+  queue:
+  grafana_data:
+networks:
+  private: {internal: true}
+  edge:
+  observer:

@@ -1,0 +1,118 @@
+PASS Unauthenticated request denied 
+PASS Admin role enforced 
+PASS Operator has summary 
+PASS HTTP 202 returns promptly {'elapsed_s': 0.016}
+PASS Other user cannot read job 
+PASS Same idempotency key returns same job 
+PASS Idempotency key mismatch rejected 
+PASS Credit reserved not deducted 
+PASS Failure submission accepted in isolated test mode 
+PASS Successful job completes 
+PASS Failed job releases reservation 
+PASS Exactly one credit deducted across successful duplicate and failed job {'before': {'credits': 9, 'reserved': 0, 'available': 9}, 'after': {'credits': 8, 'reserved': 0, 'available': 8}}
+PASS Bounded bulk access denied {'200': 12, '429': 12}
+PASS Repeated unauthorized admin attempts denied 
+PASS Private metrics not accessible via edge 
+PASS Production debug docs not exposed 
+{
+  "passed": 16,
+  "total": 16,
+  "results": [
+    {
+      "test": "Unauthenticated request denied",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Admin role enforced",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Operator has summary",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "HTTP 202 returns promptly",
+      "passed": true,
+      "detail": {
+        "elapsed_s": 0.016
+      }
+    },
+    {
+      "test": "Other user cannot read job",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Same idempotency key returns same job",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Idempotency key mismatch rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Credit reserved not deducted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Failure submission accepted in isolated test mode",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Successful job completes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Failed job releases reservation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Exactly one credit deducted across successful duplicate and failed job",
+      "passed": true,
+      "detail": {
+        "before": {
+          "credits": 9,
+          "reserved": 0,
+          "available": 9
+        },
+        "after": {
+          "credits": 8,
+          "reserved": 0,
+          "available": 8
+        }
+      }
+    },
+    {
+      "test": "Bounded bulk access denied",
+      "passed": true,
+      "detail": {
+        "200": 12,
+        "429": 12
+      }
+    },
+    {
+      "test": "Repeated unauthorized admin attempts denied",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Private metrics not accessible via edge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Production debug docs not exposed",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

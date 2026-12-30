@@ -1,0 +1,1 @@
+{"status":"success","data":{"alerts":[{"labels":{"alertname":"FrontendGenerationPathBroken","instance":"probe:9101","job":"frontend-canary","severity":"critical"},"annotations":{"summary":"Frontend points to invalid API or generation path is unavailable; rollback and check credits"},"state":"firing","activeAt":"2026-12-30T07:36:19.001664985Z","value":"0e+00"}]}}

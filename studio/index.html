@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Queue • Fictional demo</title>
+<style>
+body{background:#f2f6fa;color:#183049;font:16px system-ui;margin:0}main{max-width:760px;margin:5vh auto;padding:24px}section{background:#fff;padding:24px;border-radius:15px;box-shadow:0 8px 30px #163b6014;margin:16px 0}h1{margin:0;font-size:34px}button{background:#155d8c;color:white;border:0;border-radius:8px;padding:12px 20px;cursor:pointer}input{padding:11px;border:1px solid #b6c8d9;border-radius:7px;margin:5px;max-width:90%}pre{white-space:pre-wrap;word-break:break-word;color:#17405a}small{color:#627483}label{display:block;margin:8px 0}
+</style>
+<main><small>LOCAL SIMULATION • SYNTHETIC DATA ONLY</small><h1>Video Studio Queue</h1><p>Generate a fictional advertisement using a durable background job. Credits are charged only on success.</p>
+<section><h2>Test account</h2><input id="username" autocomplete="username" placeholder="alice"><input id="password" type="password" autocomplete="current-password" placeholder="Local demo password"><button id="login">Sign in</button><p id="wallet">Sign in to view wallet.</p></section>
+<section><h2>Create a generation job</h2><input id="product" placeholder="Fictional product name"><button id="generate">Generate</button><pre id="result">Ready.</pre></section>
+</main>
+<script>
+const API_BASE = '/api'; // Same-origin proxy, no internal hosts or secrets.
+let token = null;
+const el=id=>document.getElementById(id);
+async function api(path,opts={}) {
+ const res=await fetch(API_BASE+path,{...opts,headers:{"Content-Type":"application/json",...(token?{"Authorization":"Bearer "+token}:{}),...opts.headers}});
+ const data=await res.json();if(!res.ok)throw Error(data.detail||res.status);return data;
+}
+async function wallet(){const w=await api('/wallet');el('wallet').textContent='Credits: '+w.credits+' | Reserved: '+w.reserved+' | Available: '+w.available;}
+el('login').onclick=async()=>{try{const d=await api('/login',{method:'POST',body:JSON.stringify({username:el('username').value,password:el('password').value})});token=d.access_token;el('password').value='';await wallet();}catch(e){el('wallet').textContent=e.message;}};
+el('generate').onclick=async()=>{el('generate').disabled=true;try{const d=await api('/generate',{method:'POST',headers:{'Idempotency-Key':crypto.randomUUID()},body:JSON.stringify({product:el('product').value})});el('result').textContent='Accepted: '+d.job_id;for(let i=0;i<100;i++){await new Promise(r=>setTimeout(r,2000));const job=await api('/jobs/'+d.job_id);el('result').textContent=JSON.stringify(job,null,2);await wallet();if(['succeeded','failed'].includes(job.state))break;}}catch(e){el('result').textContent=e.message;}finally{el('generate').disabled=false;}};
+</script></html>

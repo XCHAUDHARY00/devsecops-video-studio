@@ -1,0 +1,14 @@
+{
+  "concurrent_requests": 8,
+  "distinct_job_ids": 1,
+  "job_id": "3d2aa410-4f0b-4554-87ae-94851deae4d4",
+  "credits_before": 10,
+  "credits_after": 9,
+  "reserved_after": 0,
+  "state": "succeeded"
+}
+   state   | attempts | success_ledger_rows 
+-----------+----------+---------------------
+ succeeded |        1 |                   1
+(1 row)
+

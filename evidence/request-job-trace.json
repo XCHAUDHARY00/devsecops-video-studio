@@ -1,0 +1,70 @@
+[
+  {
+    "ts": "2026-12-30T07:47:23.811194+00:00",
+    "event": "generation_started",
+    "job_id": "3d2aa410-4f0b-4554-87ae-94851deae4d4",
+    "attempt": 1
+  },
+  {
+    "ts": "2026-12-30T07:47:53.841265+00:00",
+    "event": "generation_completed",
+    "job_id": "3d2aa410-4f0b-4554-87ae-94851deae4d4",
+    "outcome": "succeeded"
+  },
+  {
+    "ts": "2026-12-30T07:47:22.737577+00:00",
+    "event": "job_accepted",
+    "request_id": "3f2bd7253371fc8cf967e8d20f58504e",
+    "job_id": "3d2aa410-4f0b-4554-87ae-94851deae4d4",
+    "new": true
+  },
+  {
+    "ts": "2026-12-30T07:47:22.740148+00:00",
+    "event": "job_accepted",
+    "request_id": "44542041b3492e98ca0f86d8ec4e5d9a",
+    "job_id": "3d2aa410-4f0b-4554-87ae-94851deae4d4",
+    "new": false
+  },
+  {
+    "ts": "2026-12-30T07:47:22.742292+00:00",
+    "event": "job_accepted",
+    "request_id": "2f4073c19b3196a13c8a9f78d717c961",
+    "job_id": "3d2aa410-4f0b-4554-87ae-94851deae4d4",
+    "new": false
+  },
+  {
+    "ts": "2026-12-30T07:47:22.743436+00:00",
+    "event": "job_accepted",
+    "request_id": "becb2ab4c54c1b8ef13068097df39a2a",
+    "job_id": "3d2aa410-4f0b-4554-87ae-94851deae4d4",
+    "new": false
+  },
+  {
+    "ts": "2026-12-30T07:47:22.744524+00:00",
+    "event": "job_accepted",
+    "request_id": "070e06b1e20c617d49f5a85a2aedbb70",
+    "job_id": "3d2aa410-4f0b-4554-87ae-94851deae4d4",
+    "new": false
+  },
+  {
+    "ts": "2026-12-30T07:47:22.745746+00:00",
+    "event": "job_accepted",
+    "request_id": "56148efd7404a39e89d5566aafe5b57b",
+    "job_id": "3d2aa410-4f0b-4554-87ae-94851deae4d4",
+    "new": false
+  },
+  {
+    "ts": "2026-12-30T07:47:22.746859+00:00",
+    "event": "job_accepted",
+    "request_id": "b735a295e244eaa51dbf7edd42f0b50e",
+    "job_id": "3d2aa410-4f0b-4554-87ae-94851deae4d4",
+    "new": false
+  },
+  {
+    "ts": "2026-12-30T07:47:22.747972+00:00",
+    "event": "job_accepted",
+    "request_id": "41bb562d8f1d712e21db2daa1c86dd3d",
+    "job_id": "3d2aa410-4f0b-4554-87ae-94851deae4d4",
+    "new": false
+  }
+]

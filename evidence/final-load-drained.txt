@@ -1,0 +1,6 @@
+   state   | count 
+-----------+-------
+ failed    |     2
+ succeeded |   154
+(2 rows)
+

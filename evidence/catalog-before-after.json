@@ -1,0 +1,12 @@
+{
+  "before_negative_control_without_catalog_quota": {
+    "requests": 24,
+    "200": 24,
+    "429": 0
+  },
+  "after_protected_api": {
+    "requests": 24,
+    "200": 12,
+    "429": 12
+  }
+}

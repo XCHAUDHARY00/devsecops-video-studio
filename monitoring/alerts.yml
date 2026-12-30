@@ -1,0 +1,33 @@
+groups:
+- name: studio
+  rules:
+  - alert: FrontendGenerationPathBroken
+    expr: studio_frontend_probe_healthy == 0 or up{job="frontend-canary"} == 0
+    for: 30s
+    labels: {severity: critical}
+    annotations: {summary: "Frontend points to invalid API or generation path is unavailable; rollback and check credits"}
+  - alert: GenerationErrors
+    expr: sum(increase(studio_requests_total{route="/api/generate",status=~"5.."}[2m])) > 0
+    for: 30s
+    labels: {severity: critical}
+    annotations: {summary: "Generation HTTP errors; inspect recent deployment and request logs"}
+  - alert: WorkerUnavailable
+    expr: studio_worker_healthy == 0 or up{job="studio"} == 0
+    for: 30s
+    labels: {severity: critical}
+    annotations: {summary: "Worker or API unreachable; check service health and queue"}
+  - alert: QueueBacklog
+    expr: studio_jobs{state="queued"} > 20
+    for: 1m
+    labels: {severity: warning}
+    annotations: {summary: "Queue backlog; verify worker capacity and job age"}
+  - alert: RepeatedAuthorizationFailures
+    expr: increase(studio_authorization_failures_total[2m]) > 4
+    for: 10s
+    labels: {severity: warning}
+    annotations: {summary: "Repeated authentication/authorization denials; inspect request IDs"}
+  - alert: BulkExtractionRate
+    expr: increase(studio_throttled_total[2m]) > 3
+    for: 10s
+    labels: {severity: warning}
+    annotations: {summary: "Rate limiting triggered; investigate automated extraction"}
